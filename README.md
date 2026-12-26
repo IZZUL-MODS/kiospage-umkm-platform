@@ -11,14 +11,7 @@
 - **Rental & Sewa**: Katalog unit sewa, cek ketersediaan jadwal, dan booking online.
 - **Toko Online UMKM**: Katalog produk lengkap dengan checkout praktis dan notifikasi pembayaran.
 
-## Live Demo & Tautan Resmi
+## Panduan Dokumentasi GitHub Pages
 
-- **Website Utama**: [https://kiospage.com/](https://kiospage.com/)
-- **Katalog Template & Solusi**: [https://kiospage.com/katalog](https://kiospage.com/katalog)
-- **Live Demo Billing WiFi**: [https://kiospage.com/demo-billing](https://kiospage.com/demo-billing)
-- **Tentang KiosPage**: [https://kiospage.com/tentang](https://kiospage.com/tentang)
-- **Profil Kreator**: [https://kiospage.com/kreator](https://kiospage.com/kreator)
-
-## Integrasi Pembayaran
-
-Mendukung integrasi Payment Gateway QRIS Multi-Merchant melalui **[PayGate](https://paygate.cv/)** untuk verifikasi pembayaran otomatis 24/7.
+- [Panduan Billing WiFi MikroTik Multi-Tenant di STB Armbian](https://izzul-mods.github.io/kiospage-umkm-platform/billing-wifi-mikrotik.html)
+- [Katalog Website Usaha UMKM Siap Pakai & QRIS 0%](https://izzul-mods.github.io/kiospage-umkm-platform/katalog-website-umkm.html)
