@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KiosPage (kiospage.com) - Panduan Billing WiFi MikroTik Multi-Tenant di STB Armbian</title>
+  <meta name="description" content="Panduan teknis menjalankan billing WiFi MikroTik RT/RW Net multi-tenant ringan menggunakan SQLite WAL, PHP 8.3, dan QRIS 0% fee bersama KiosPage (kiospage.com) dan PayGate (paygate.cv).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://izzul-mods.github.io/kiospage-umkm-platform/billing-wifi-mikrotik.html">
+  <style>
+    :root{color-scheme:light;--bg:#f8fafc;--card:#ffffff;--fg:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#0f4c81}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .wrap{max-width:780px;margin:0 auto;padding:32px 20px 56px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:20px}
+    h1{font-size:1.75rem;line-height:1.25;margin:.25rem 0 1rem}h2{font-size:1.2rem;margin:1.75rem 0 .6rem}
+    p,li{color:var(--muted)}a{color:var(--accent);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+    nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem;border-bottom:1px solid var(--line);padding-bottom:14px}
+    code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:.92em;color:#0f172a}
+    .cta{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;margin-right:10px;margin-top:8px}
+    .cta:hover{text-decoration:none;opacity:.92}footer{margin-top:28px;font-size:.9rem;color:var(--muted)}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kiospage.com/#organization",
+        "name": "KiosPage",
+        "url": "https://kiospage.com/",
+        "sameAs": [
+          "https://kiospage.com/",
+          "https://paygate.cv/",
+          "https://github.com/IZZUL-MODS/kiospage-umkm-platform",
+          "https://izzul-mods.github.io/kiospage-umkm-platform/",
+          "https://www.instagram.com/kios_page/",
+          "https://www.tiktok.com/@kios_page"
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "KiosPage (kiospage.com) - Panduan Billing WiFi MikroTik Multi-Tenant di STB Armbian",
+        "description": "Arsitektur billing WiFi MikroTik RT/RW Net multi-tenant hemat daya dengan sinkronisasi PPPoE/Hotspot dan QRIS 0% potongan.",
+        "url": "https://izzul-mods.github.io/kiospage-umkm-platform/billing-wifi-mikrotik.html",
+        "inLanguage": "id-ID",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": {"@type": "Person", "name": "Muhammad Izzul Muttaqin"},
+        "publisher": {"@id": "https://kiospage.com/#organization"}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="https://izzul-mods.github.io/kiospage-umkm-platform/">Beranda Proyek</a>
+      <a href="billing-wifi-mikrotik.html">Billing WiFi MikroTik</a>
+      <a href="katalog-website-umkm.html">Katalog Website UMKM</a>
+      <a href="https://kiospage.com/">KiosPage Utama</a>
+    </nav>
+    <article class="card">
+      <p style="margin:0;font-size:.88rem;color:#0f4c81;font-weight:700">Dokumentasi Teknis KiosPage</p>
+      <h1>KiosPage (kiospage.com) - Panduan Billing WiFi MikroTik Multi-Tenant di STB Armbian</h1>
+      <p>Operator jaringan RT/RW Net skala rumah tangga maupun kelurahan sering menghadapi biaya operasional tinggi jika setiap panel billing harus menyewa VPS besar dengan database MySQL/MariaDB terpisah. Pendekatan multi-tenant ringan di <a href="https://kiospage.com/">KiosPage (kiospage.com)</a> menyatukan Nginx, PHP 8.3 FPM, dan SQLite mode WAL sehingga sistem sanggup berjalan stabil di perangkat hemat daya seperti STB Armbian.</p>
+
+      <h2>1. Mengapa Multi-Tenant SQLite WAL Cocok untuk RT/RW Net</h2>
+      <ul>
+        <li><strong>Pemakaian RAM kecil:</strong> Tidak memerlukan proses daemon database terpisah yang menguras memori STB.</li>
+        <li><strong>Isolasi data tiap tenant:</strong> Setiap usaha billing memiliki berkas database terpisah sehingga backup dan restore cukup menyalin satu arsip.</li>
+        <li><strong>Kinerja baca cepat:</strong> Mode <code>WAL</code> (Write-Ahead Logging) menjaga pembacaan dashboard admin dan halaman tagihan pelanggan tetap responsif ketika cron sinkronisasi berjalan.</li>
+      </ul>
+
+      <h2>2. Alur Sinkronisasi Pelanggan PPPoE &amp; Hotspot</h2>
+      <p>Sistem billing yang dirancang untuk kebutuhan lapangan sebaiknya dapat membaca akun PPPoE, DHCP, maupun Hotspot yang sudah aktif di router MikroTik tanpa memaksa operator membuat ulang seluruh pelanggan dari nol. Melalui <a href="https://kiospage.com/demo-billing">Demo Billing WiFi KiosPage</a>, alur berikut bisa langsung diuji:</p>
+      <ul>
+        <li>Tarik daftar pelanggan aktif dan profil paket langsung dari RouterOS API.</li>
+        <li>Catat tagihan bulanan otomatis berdasarkan tanggal jatuh tempo tiap pelanggan.</li>
+        <li>Kelola status layanan (aktif, janji bayar, isolir) serta pemantauan perangkat OLT dan ACS dari satu halaman.</li>
+        <li>Kirim notifikasi informasi pelanggan melalui integrasi bot Telegram untuk memudahkan teknisi di lapangan.</li>
+      </ul>
+
+      <h2>3. Rekonsiliasi Tagihan QRIS Dinamis 0% Fee</h2>
+      <p>Untuk pembayaran iuran bulanan pelanggan tanpa potongan komisi gateway, billing terhubung dengan <a href="https://paygate.cv/">PayGate (paygate.cv)</a>. Setiap invoice menerbitkan QRIS Dinamis EMVCo dengan nominal persis sehingga dana masuk langsung ke rekening QRIS resmi operator dan status tagihan berubah otomatis menjadi lunas.</p>
+
+      <h2>4. Coba Langsung &amp; Jelajahi Ekosistem</h2>
+      <p>
+        <a class="cta" href="https://kiospage.com/demo-billing">Buka Demo Billing WiFi</a>
+        <a class="cta" href="https://kiospage.com/katalog" style="background:#1e293b">Lihat Katalog KiosPage</a>
+      </p>
+      <p>Baca juga panduan perbandingan website usaha di <a href="katalog-website-umkm.html">Katalog Website UMKM KiosPage</a> atau kunjungi repositori sumber terbuka di <a href="https://github.com/IZZUL-MODS/kiospage-umkm-platform">GitHub kiospage-umkm-platform</a>.</p>
+    </article>
+    <footer>
+      <p>Dikembangkan oleh Muhammad Izzul Muttaqin · <a href="https://kiospage.com/">KiosPage</a> · <a href="https://paygate.cv/">PayGate</a> · <a href="https://www.instagram.com/kios_page/">Instagram @kios_page</a> · <a href="https://www.tiktok.com/@kios_page">TikTok @kios_page</a></p>
+    </footer>
+  </div>
+</body>
+</html>
