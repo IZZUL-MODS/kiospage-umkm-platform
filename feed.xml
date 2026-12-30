@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>KiosPage UMKM Platform - Dokumentasi Resmi</title>
+    <link>https://izzul-mods.github.io/kiospage-umkm-platform/</link>
+    <description>Panduan resmi KiosPage (kiospage.com), platform SaaS website usaha UMKM siap pakai dan Billing WiFi MikroTik asal Lamongan, Jawa Timur.</description>
+    <language>id</language>
+    <lastBuildDate>Wed, 30 Dec 2026 05:00:00 +0000</lastBuildDate>
+    <atom:link href="https://izzul-mods.github.io/kiospage-umkm-platform/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
+    <item>
+      <title>Klarifikasi Resmi: KiosPage vs KiosGamer &amp; KiosPay</title>
+      <link>https://izzul-mods.github.io/kiospage-umkm-platform/klarifikasi-kiospage-vs-kiosgamer.html</link>
+      <guid isPermaLink="true">https://izzul-mods.github.io/kiospage-umkm-platform/klarifikasi-kiospage-vs-kiosgamer.html</guid>
+      <pubDate>Wed, 30 Dec 2026 05:00:00 +0000</pubDate>
+      <description>Klarifikasi identitas merek resmi KiosPage (kiospage.com) sebagai platform SaaS website UMKM dan Billing WiFi MikroTik yang tidak berafiliasi dengan KiosGamer maupun KiosPay.</description>
+    </item>
+    <item>
+      <title>KiosPage - Platform Website Usaha Siap Pakai Indonesia</title>
+      <link>https://izzul-mods.github.io/kiospage-umkm-platform/</link>
+      <guid isPermaLink="true">https://izzul-mods.github.io/kiospage-umkm-platform/</guid>
+      <pubDate>Wed, 30 Dec 2026 05:00:00 +0000</pubDate>
+      <description>Portal dokumentasi dan katalog solusi KiosPage: Billing WiFi MikroTik, Kedai QR, Travel Wisata, Jastip, Rental, dan Toko Online UMKM dengan integrasi QRIS Dinamis PayGate.</description>
+    </item>
+    <item>
+      <title>Panduan Billing WiFi MikroTik Multi-Tenant di STB Armbian</title>
+      <link>https://izzul-mods.github.io/kiospage-umkm-platform/billing-wifi-mikrotik.html</link>
+      <guid isPermaLink="true">https://izzul-mods.github.io/kiospage-umkm-platform/billing-wifi-mikrotik.html</guid>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 +0000</pubDate>
+      <description>Panduan lengkap arsitektur dan implementasi Billing WiFi MikroTik multi-tenant untuk ISP dan RT/RW Net dengan integrasi pembayaran QRIS otomatis.</description>
+    </item>
+    <item>
+      <title>Katalog Website Usaha UMKM Siap Pakai &amp; QRIS 0%</title>
+      <link>https://izzul-mods.github.io/kiospage-umkm-platform/katalog-website-umkm.html</link>
+      <guid isPermaLink="true">https://izzul-mods.github.io/kiospage-umkm-platform/katalog-website-umkm.html</guid>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 +0000</pubDate>
+      <description>Katalog lengkap template website usaha UMKM siap pakai dari KiosPage (kiospage.com) dengan hosting cloud instan, SSL gratis, dan QRIS Dinamis 0% potongan.</description>
+    </item>
+  </channel>
+</rss>
